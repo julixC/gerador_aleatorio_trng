@@ -1,0 +1,10 @@
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+rawpy>=0.19
+pyyaml>=6.0
+reportlab>=4.0
+jupyter>=1.0
+ipykernel>=6.0

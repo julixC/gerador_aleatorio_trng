@@ -1,0 +1,67 @@
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Dados brutos (DNGs são grandes; mantenha localmente) ---
+# Ignora o conteúdo, mas preserva a estrutura de pastas e o README.
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/README.md
+*.dng
+*.DNG
+
+# --- Artefatos binários pesados / regeneráveis ---
+*.npy
+*.npz
+*.npzz
+
+# --- Saídas: versiona métricas e figuras; ignora o resto ---
+outputs/*
+!outputs/.gitkeep
+!outputs/summary.json
+!outputs/*.csv
+!outputs/*.png
+
+# Relatório PDF regenerável pelo script
+outputs/relatorio_resultados.pdf
+
+# --- Relatórios / rascunhos locais (se reaparecerem) ---
+relatorio/
+*.docx
+relatorio_*.pdf
+_tmp*
+_check*
+_edit*
+_fix*
+*backup*
+
+# --- Secrets / ambiente local ---
+.env
+.env.*
+!.env.example

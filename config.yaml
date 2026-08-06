@@ -1,0 +1,67 @@
+# Pipeline TRNG — configuração principal
+
+seed: 42
+
+data:
+  # "synthetic" | "dng_split" | "dng_folders"
+  # - synthetic: gera dark frames em memória / opcionalmente grava em data/synthetic
+  # - dng_split: carrega DNGs de um único diretório e aplica o split cal/gen
+  # - dng_folders: usa data/calibration e data/generation já separados (não remistura)
+  # Padrão público = synthetic (funciona sem DNGs). Para o experimento real:
+  #   mode: dng_split
+  mode: synthetic
+  single_dir: data/raw
+  calibration_dir: data/calibration
+  generation_dir: data/generation
+  synthetic_dir: data/synthetic
+  save_synthetic: false
+
+synthetic:
+  n_total: 100
+  height: 256
+  width: 256
+  bit_depth: 12
+  noise_mean: 64.0
+  noise_std: 8.0
+  n_dead: 40
+  n_hot: 60
+  hot_mean: 800.0
+  hot_std: 20.0
+  # Gradiente fraco (vazamento simulado) para exercitar Welch; 0 desliga
+  leak_amplitude: 4.0
+
+# Split cal/gen — use FRAÇÃO ou contagens explícitas (contagens têm prioridade se ambas existirem)
+split:
+  calibration_fraction: 0.2
+  # n_calibration: 20
+  # n_generation: 80
+
+mask:
+  # Stuck: média temporal no piso/teto do sensor (com tolerância em ADU)
+  stuck_tolerance: 0.5
+  # Hot: mu > median(mu) + k * MAD(mu)
+  hot_k: 5.0
+  # Quase determinístico: sigma temporal abaixo deste piso
+  sigma_min: 0.5
+
+stats:
+  alpha: 0.05
+  z_critical: 1.96
+  # TOST: equivalência prática se p ∈ (0.5 - delta, 0.5 + delta)
+  tost_delta: 0.001
+  # Blocos do fluxo condicionado para Z/TOST com n "humano"
+  block_size: 1000000
+  # Amostras máx. para runs/autocorr (prefixo contíguo)
+  independence_max_samples: 2000000
+
+product:
+  # Empacotar bits condicionados em inteiros (camada de aplicação)
+  enabled: true
+  widths: [32, 64]
+  sample_preview: 20
+
+output:
+  dir: outputs
+  save_bits: true
+  save_mask: true
+  save_figures: true
