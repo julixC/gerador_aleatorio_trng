@@ -146,11 +146,3 @@ O empacotamento em `uint32`/`uint64` é uma **camada de aplicação** do fluxo j
 ```bash
 jupyter notebook notebooks/01_analise_trng.ipynb
 ```
-
-## Citação
-
-Se usar este código em trabalho acadêmico, cite o repositório e o relatório técnico do projeto (UFABC, ESTO017-17, 2026).
-
-## Licença
-
-Código disponibilizado para fins acadêmicos do projeto. Ajuste a licença conforme o acordo do grupo antes de uma distribuição formal.
